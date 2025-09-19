@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MicroBlog</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(90deg, #ff6b6b, #f06595, #845ef7);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+    .sidebar {
+      width: 25%;
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .feed {
+      width: 75%;
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .user {
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+    }
+    button {
+      background: #845ef7;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button:hover {
+      background: #5f3dc4;
+    }
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+    .post {
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 12px;
+      color: white;
+    }
+    .post strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+    /* Different colors per user */
+    .Neo { background: #ff6b6b; }
+    .Luna { background: #4dabf7; }
+    .Kai { background: #51cf66; }
+    .Zara { background: #f59f00; }
+  </style>
+</head>
+<body>
+  <header>🌟 MicroBlog</header>
+  <div class="container">
+    <div class="sidebar">
+      <h3>👥 Users</h3>
+      <div class="user">
+        <span>@Neo</span>
+        <button onclick="follow('Neo')">Follow</button>
+      </div>
+      <div class="user">
+        <span>@Luna</span>
+        <button onclick="follow('Luna')">Follow</button>
+      </div>
+      <div class="user">
+        <span>@Kai</span>
+        <button onclick="follow('Kai')">Follow</button>
+      </div>
+      <div class="user">
+        <span>@Zara</span>
+        <button onclick="follow('Zara')">Follow</button>
+      </div>
+    </div>
+    
+    <div class="feed">
+      <h3>✍ Write a Post</h3>
+      <textarea id="postContent" rows="3" placeholder="What's on your mind?"></textarea><br>
+      <button onclick="createPost()">Post</button>
+      
+      <h3>📰 Timeline</h3>
+      <div id="timeline"></div>
+    </div>
+  </div>
+
+  <script>
+    const followedUsers = new Set();
+    const posts = [];
+
+    function follow(user) {
+      if (followedUsers.has(user)) {
+        followedUsers.delete(user);
+        alert(Unfollowed ${user});
+      } else {
+        followedUsers.add(user);
+        alert(Followed ${user});
+      }
+      renderTimeline();
+    }
+
+    function createPost() {
+      const content = document.getElementById("postContent").value.trim();
+      if (content === "") {
+        alert("Post cannot be empty!");
+        return;
+      }
+
+      // Pick random user from new list
+      const users = ["Neo", "Luna", "Kai", "Zara"];
+      const randomUser = users[Math.floor(Math.random() * users.length)];
+
+      posts.unshift({ user: randomUser, content: content });
+      document.getElementById("postContent").value = "";
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const timeline = document.getElementById("timeline");
+      timeline.innerHTML = "";
+
+      posts.forEach(post => {
+        if (followedUsers.has(post.user)) {
+          const div = document.createElement("div");
+          div.className = post ${post.user};
+          div.innerHTML = <strong>@${post.user}</strong><p>${post.content}</p>;
+          timeline.appendChild(div);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
